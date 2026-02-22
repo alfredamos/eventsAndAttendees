@@ -11,10 +11,16 @@ func AdminRoutes(router fiber.Router, db *gorm.DB) {
 	//----> Auth routes.
 	router.Patch("/auth/change-role", controllers.ChangeUserRoleController(db))
 
-	////----> Token routes.
-	//router.Delete("/tokens/all/delete-all", controllers.DeletAllInvalidTokensController)
-	//
-	////----> User routes.
-	//router.Delete("/users/:id", controllers.DeleteUserByIdController)
-	//router.Get("/users", controllers.GetAllUsersController)
+	//----> Event routes.
+	router.Post("/events", controllers.CreateEventController(db))
+	router.Get("/events/:id", controllers.GetEventByIdController(db))
+	router.Delete("/events/:id", controllers.DeleteEventByIdController(db))
+	router.Patch("/events/:id", controllers.EditEventByIdController(db))
+
+	//----> Token routes.
+	router.Delete("/tokens/all/delete-all", controllers.DeleteAllInvalidTokensController(db))
+
+	//----> User routes.
+	router.Delete("/users/:id", controllers.DeleteUserByIdController(db))
+	router.Get("/users", controllers.GetAllUsersController(db))
 }

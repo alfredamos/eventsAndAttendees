@@ -47,13 +47,13 @@ func (tokenRepository *TokenRepositoryImpl) DeleteInvalidTokensByUserId(userId s
 	}
 
 	//----> Retrieve all invalid tokens.
-	queryConditions := QueryConditions{UserID: userId, Status: models.Invalid}
+	queryConditions := QueryConditions{UserID: userId, TokenStatus: models.Invalid}
 	return deleteInvalidTokens(queryConditions, tokenRepository)
 }
 
 func (tokenRepository *TokenRepositoryImpl) DeleteAllInvalidTokens() error {
 	//----> Retrieve all invalid tokens.
-	queryConditions := QueryConditions{Status: models.Invalid}
+	queryConditions := QueryConditions{TokenStatus: models.Invalid}
 	return deleteInvalidTokens(queryConditions, tokenRepository)
 }
 
@@ -73,7 +73,7 @@ func (tokenRepository *TokenRepositoryImpl) FindTokenByAccessToken(accessToken s
 
 func (tokenRepository *TokenRepositoryImpl) FindAllValidTokensByUserId(userId string) ([]models.Token, error) {
 	//----> Retrieve all valid tokens.
-	queryConditions := QueryConditions{UserID: userId, Status: models.Valid}
+	queryConditions := QueryConditions{UserID: userId, TokenStatus: models.Valid}
 	tokens, err := findValidOrInvalidTokens(queryConditions, tokenRepository)
 
 	//----> Check for error in retrieving valid tokens.

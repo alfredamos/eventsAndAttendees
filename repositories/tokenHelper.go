@@ -6,7 +6,7 @@ import (
 )
 
 type QueryConditions struct {
-	Status      models.Status
+	TokenStatus models.Status
 	UserID      string
 	accessToken string
 }
