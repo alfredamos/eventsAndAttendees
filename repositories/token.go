@@ -2,6 +2,7 @@ package repositories
 
 import (
 	"errors"
+	"eventsAndAttendees/dto"
 	"eventsAndAttendees/middleware"
 	"eventsAndAttendees/models"
 
@@ -22,7 +23,15 @@ type TokenRepositoryImpl struct {
 	DB *gorm.DB
 }
 
-func (tokenRepository *TokenRepositoryImpl) CreateToken(token *models.Token) error {
+func (tokenRepository *TokenRepositoryImpl) CreateToken(request *dto.TokenRequest) error {
+	//----> Validate the request payload.
+	if err := validateTokenRequest(request); err != nil {
+		return errors.New(err.Error())
+	}
+
+	//----> Get token from request.
+	token := fromTokenRequestToToken(request)
+
 	//----> Save the new token in its database.
 	if err := tokenRepository.DB.Create(&token).Error; err != nil {
 		return errors.New(err.Error())

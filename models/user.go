@@ -16,11 +16,11 @@ type User struct {
 	Password  string         `validate:"required" json:"password"`
 	Phone     string         `validate:"required" json:"phone"`
 	Email     string         `validate:"required,email" json:"email" gorm:"unique"`
-	Role      Role           `validate:"required,role" json:"role"`
-	Gender    Gender         `validate:"required,gender" json:"gender"`
-	Image     string         `validate:"required,image" json:"image"`
+	Role      Role           `validate:"required,oneof=Admin User" json:"role" gorm:"default:'User'"`
+	Gender    Gender         `validate:"required,oneof=Male Female" json:"gender" gorm:"default:'Male'"`
+	Image     string         `validate:"required" json:"image"`
 
-	Events []Event `gorm:"many2many:userEvents;"`
+	Events []Event `gorm:"many2many:attendees;"`
 	Tokens []Token `json:"tokens" gorm:"foreignKey:UserID"`
 }
 

@@ -14,10 +14,10 @@ type Token struct {
 	DeletedAt    gorm.DeletedAt `gorm:"index"`
 	AccessToken  string         `json:"accessToken" gorm:"unique;type:varchar(750)" validate:"required"`
 	RefreshToken string         `json:"refreshToken" gorm:"unique;type:varchar(750)" validate:"required"`
-	TokenType    TokenType      `json:"tokenType" validate:"required"`
-	Expired      bool           `json:"expired" default:"false"`
-	Revoked      bool           `json:"revoked" default:"false"`
-	TokenStatus  Status         `json:"status" validate:"required"`
+	TokenType    TokenType      `json:"tokenType" validate:"required,oneof=Bearer" gorm:"default:'Bearer'"`
+	Expired      bool           `json:"expired" gorm:"default:false"`
+	Revoked      bool           `json:"revoked" gorm:"default:false"`
+	TokenStatus  Status         `json:"status" validate:"required,oneof=Invalid Valid" gorm:"default:'Valid'"`
 	UserID       string         `json:"userId"`
 }
 

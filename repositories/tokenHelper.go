@@ -2,6 +2,7 @@ package repositories
 
 import (
 	"errors"
+	"eventsAndAttendees/dto"
 	"eventsAndAttendees/models"
 )
 
@@ -11,8 +12,8 @@ type QueryConditions struct {
 	accessToken string
 }
 
-func MakeNewToken(token *models.Token) models.Token {
-	return models.Token{
+func MakeNewToken(token *models.Token) *dto.TokenRequest {
+	return &dto.TokenRequest{
 		AccessToken:  token.AccessToken,
 		RefreshToken: token.RefreshToken,
 		Expired:      false,
@@ -109,4 +110,16 @@ func saveAll(tokens []models.Token, tokenRepository *TokenRepositoryImpl) error 
 		return errors.New("unable to commit token to database")
 	}
 	return nil
+}
+
+func fromTokenRequestToToken(request *dto.TokenRequest) *models.Token {
+	return &models.Token{
+		AccessToken:  request.AccessToken,
+		RefreshToken: request.RefreshToken,
+		Expired:      request.Expired,
+		Revoked:      request.Revoked,
+		TokenStatus:  request.TokenStatus,
+		TokenType:    request.TokenType,
+		UserID:       request.UserID,
+	}
 }

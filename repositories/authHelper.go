@@ -89,7 +89,7 @@ func generateTokensAndCookies(ctx *fiber.Ctx, tokenJwt middleware.TokenJwt, user
 
 	//-----> Make a token object and store it in the token db.
 	tokenObject := MakeNewToken(&token)
-	if err := tokenRepository.CreateToken(&tokenObject); err != nil {
+	if err := tokenRepository.CreateToken(tokenObject); err != nil {
 		return middleware.Session{}, errors.New(err.Error())
 	}
 

@@ -16,7 +16,7 @@ type Event struct {
 	Description string         `json:"description" validate:"required"`
 	Date        time.Time      `json:"date" validate:"required"`
 	Location    string         `json:"location" validate:"required"`
-	Users       []User         `gorm:"many2many:userEvents;"`
+	Users       []User         `gorm:"many2many:attendees;"`
 }
 
 // BeforeCreate These functions are called before creating any Post

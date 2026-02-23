@@ -11,6 +11,11 @@ func AdminRoutes(router fiber.Router, db *gorm.DB) {
 	//----> Auth routes.
 	router.Patch("/auth/change-role", controllers.ChangeUserRoleController(db))
 
+	//----> Attendee routes.
+	router.Get("/attendees/by-event-id/:eventId", controllers.GetAttendeeByEventIdController(db))
+	router.Get("/attendees/by-status/:status", controllers.GetAttendeeByStatusController(db))
+	router.Get("/attendees/by-user-id/:userId", controllers.GetAttendeeByUserIdController(db))
+
 	//----> Event routes.
 	router.Post("/events", controllers.CreateEventController(db))
 	router.Get("/events/:id", controllers.GetEventByIdController(db))
